@@ -1,0 +1,51 @@
+<h2>技术方案确认：Electron</h2>
+<p class="subtitle">继续完善需求...</p>
+
+<div class="pros-cons">
+    <div class="pros">
+        <h4>Electron 优势</h4>
+        <ul>
+            <li>可以直接复用你现有的 todo.html 代码</li>
+            <li>社区成熟，文档丰富</li>
+            <li>支持系统级功能：置顶、托盘、快捷键</li>
+        </ul>
+    </div>
+    <div class="cons">
+        <h4>需考虑</h4>
+        <ul>
+            <li>打包体积较大（~100MB）</li>
+            <li>内存占用相对较高</li>
+        </ul>
+    </div>
+</div>
+
+<div class="section" style="margin-top:20px;">
+    <h3>下一个问题：数据存储方式</h3>
+    <div class="options">
+        <div class="option" data-choice="localstorage" onclick="toggleSelect(this)">
+            <div class="letter">A</div>
+            <div class="content">
+                <h3>localStorage（保持现状）</h3>
+                <p>继续使用浏览器 localStorage，简单直接</p>
+            </div>
+        </div>
+        <div class="option" data-choice="electron-store" onclick="toggleSelect(this)">
+            <div class="letter">B</div>
+            <div class="content">
+                <h3>electron-store（推荐）</h3>
+                <p>Electron 专用存储，支持加密、更稳定</p>
+            </div>
+        </div>
+        <div class="option" data-choice="sqlite" onclick="toggleSelect(this)">
+            <div class="letter">C</div>
+            <div class="content">
+                <h3>SQLite</h3>
+                <p>适合大量数据，支持复杂查询</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p style="margin-top:15px;color:#666;font-size:14px;">
+    请选择数据存储方式
+</p>
