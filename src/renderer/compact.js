@@ -1,10 +1,35 @@
-let todos = JSON.parse(localStorage.getItem('todos')) || [];
+let todos = [];
+try {
+  todos = JSON.parse(localStorage.getItem('todos')) || [];
+} catch (e) {
+  console.error('Failed to parse todos from localStorage:', e);
+  todos = [];
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   renderTodos();
 
+  // Event delegation for todo items
+  document.getElementById('todoList').addEventListener('click', (e) => {
+    const todoItem = e.target.closest('.item');
+    if (!todoItem) return;
+
+    const index = parseInt(todoItem.dataset.index, 10);
+    toggleTodo(index);
+  });
+
+  // Event listener for expand button
+  document.getElementById('expandBtn').addEventListener('click', () => {
+    window.electronAPI.showMainWindow();
+  });
+
   setInterval(() => {
-    todos = JSON.parse(localStorage.getItem('todos')) || [];
+    try {
+      todos = JSON.parse(localStorage.getItem('todos')) || [];
+    } catch (e) {
+      console.error('Failed to parse todos from localStorage:', e);
+      todos = [];
+    }
     renderTodos();
   }, 1000);
 });
@@ -19,7 +44,7 @@ function renderTodos() {
     list.innerHTML = active.map((todo, idx) => {
       const origIdx = todos.indexOf(todo);
       return `
-        <div class="item" onclick="toggleTodo(${origIdx})">
+        <div class="item ${todo.completed ? 'completed' : ''}" data-index="${origIdx}">
           <div class="checkbox"></div>
           <span class="text">${escapeHtml(todo.text.substring(0, 15))}${todo.text.length > 15 ? '...' : ''}</span>
         </div>
