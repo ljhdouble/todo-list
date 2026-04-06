@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办事项</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-light">
+  <div class="header">
+    <span class="title">📝 待办事项</span>
+    <div class="header-buttons">
+      <button id="pinBtn" class="header-btn" title="置顶">📌</button>
+      <button id="minimizeBtn" class="header-btn" title="最小化">➖</button>
+      <button id="closeBtn" class="header-btn close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <div class="input-box">
+    <input type="text" id="todoInput" placeholder="添加新任务...">
+    <select id="prioritySelect">
+      <option value="low">低</option>
+      <option value="medium" selected>中</option>
+      <option value="high">高</option>
+    </select>
+    <button id="addBtn" class="add-btn">添加</button>
+  </div>
+
+  <div class="filter-box">
+    <button class="filter-btn active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="high">高</button>
+    <button class="filter-btn" data-filter="medium">中</button>
+    <button class="filter-btn" data-filter="low">低</button>
+    <button id="themeBtn" class="theme-toggle">🌓</button>
+  </div>
+
+  <div class="todo-list">
+    <div class="stats">
+      <span>总计: <b id="totalCount">0</b></span>
+      <span>已完成: <b id="completedCount">0</b></span>
+    </div>
+    <div id="todoList"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
