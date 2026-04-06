@@ -5,5 +5,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
   hideMainWindow: () => ipcRenderer.send('hide-main-window'),
   showMainWindow: () => ipcRenderer.send('show-main-window'),
   closeCompactWindow: () => ipcRenderer.send('close-compact-window'),
-  onThemeChange: (callback) => ipcRenderer.on('theme-changed', (event, theme) => callback(theme))
+  onThemeChange: (callback) => {
+    const handler = (event, theme) => callback(theme);
+    ipcRenderer.on('theme-changed', handler);
+    // Return cleanup function
+    return () => {
+      ipcRenderer.removeListener('theme-changed', handler);
+    };
+  }
 });
