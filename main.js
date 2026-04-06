@@ -58,7 +58,16 @@ function createCompactWindow() {
 
 function createTray() {
   const iconPath = path.join(__dirname, 'icon.png');
-  tray = new Tray(iconPath);
+  const fs = require('fs');
+
+  // Check if icon.png exists before creating tray
+  if (!fs.existsSync(iconPath)) {
+    console.warn('icon.png not found, skipping tray creation');
+    return;
+  }
+
+  try {
+    tray = new Tray(iconPath);
 
   const contextMenu = Menu.buildFromTemplate([
     {
@@ -108,10 +117,13 @@ function createTray() {
       }
     }
   });
+  } catch (error) {
+    console.error('Failed to create tray:', error);
+  }
 }
 
 function registerShortcuts() {
-  globalShortcut.register('CommandOrControl+Shift+T', () => {
+  const registered = globalShortcut.register('CommandOrControl+Shift+T', () => {
     if (mainWindow) {
       if (mainWindow.isVisible()) {
         mainWindow.hide();
@@ -121,6 +133,10 @@ function registerShortcuts() {
       }
     }
   });
+
+  if (!registered) {
+    console.warn('Failed to register global shortcut CommandOrControl+Shift+T');
+  }
 }
 
 app.whenReady().then(() => {
