@@ -1,4 +1,10 @@
-let todos = JSON.parse(localStorage.getItem('todos')) || [];
+let todos = [];
+try {
+  todos = JSON.parse(localStorage.getItem('todos')) || [];
+} catch (e) {
+  console.error('Failed to parse todos from localStorage:', e);
+  todos = [];
+}
 let currentFilter = 'all';
 let currentTheme = localStorage.getItem('theme') || 'light';
 
@@ -9,6 +15,20 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('addBtn').addEventListener('click', addTodo);
   document.getElementById('todoInput').addEventListener('keypress', (e) => {
     if (e.key === 'Enter') addTodo();
+  });
+
+  // Event delegation for todo actions
+  document.getElementById('todoList').addEventListener('click', (e) => {
+    const todoItem = e.target.closest('.todo-item');
+    if (!todoItem) return;
+
+    const index = parseInt(todoItem.dataset.index, 10);
+
+    if (e.target.classList.contains('checkbox')) {
+      toggleTodo(index);
+    } else if (e.target.classList.contains('delete-btn')) {
+      deleteTodo(index);
+    }
   });
 
   document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
@@ -64,15 +84,15 @@ function renderTodos() {
   } else {
     todoList.innerHTML = filtered.map((todo, idx) => {
       const origIdx = todos.indexOf(todo);
-      const priorityText = todo.priority === 'high' ? '高' : todo.priority === 'medium' ? '中' : '低';
+      const priorityText = escapeHtml(todo.priority === 'high' ? '高' : todo.priority === 'medium' ? '中' : '低');
       return `
-        <div class="todo-item ${todo.completed ? 'completed' : ''}">
-          <div class="checkbox" onclick="toggleTodo(${origIdx})"></div>
+        <div class="todo-item ${todo.completed ? 'completed' : ''}" data-index="${origIdx}">
+          <div class="checkbox"></div>
           <div class="todo-text">
             <span class="priority-badge priority-${todo.priority}">${priorityText}</span>
             ${escapeHtml(todo.text)}
           </div>
-          <button class="delete-btn" onclick="deleteTodo(${origIdx})">×</button>
+          <button class="delete-btn">×</button>
         </div>
       `;
     }).join('');

@@ -10,9 +10,9 @@
   <div class="header">
     <span class="title">📝 待办事项</span>
     <div class="header-buttons">
-      <button id="pinBtn" class="header-btn" title="置顶">📌</button>
-      <button id="minimizeBtn" class="header-btn" title="最小化">➖</button>
-      <button id="closeBtn" class="header-btn close" title="关闭">✕</button>
+      <button id="pinBtn" class="header-btn" title="置顶" aria-label="置顶窗口">📌</button>
+      <button id="minimizeBtn" class="header-btn" title="最小化" aria-label="最小化窗口">➖</button>
+      <button id="closeBtn" class="header-btn close" title="关闭" aria-label="关闭窗口">✕</button>
     </div>
   </div>
 
@@ -27,11 +27,11 @@
   </div>
 
   <div class="filter-box">
-    <button class="filter-btn active" data-filter="all">全部</button>
-    <button class="filter-btn" data-filter="high">高</button>
-    <button class="filter-btn" data-filter="medium">中</button>
-    <button class="filter-btn" data-filter="low">低</button>
-    <button id="themeBtn" class="theme-toggle">🌓</button>
+    <button class="filter-btn active" data-filter="all" aria-label="显示全部">全部</button>
+    <button class="filter-btn" data-filter="high" aria-label="显示高优先级">高</button>
+    <button class="filter-btn" data-filter="medium" aria-label="显示中优先级">中</button>
+    <button class="filter-btn" data-filter="low" aria-label="显示低优先级">低</button>
+    <button id="themeBtn" class="theme-toggle" aria-label="切换主题">🌓</button>
   </div>
 
   <div class="todo-list">
