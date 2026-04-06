@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>悬浮栏</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      -webkit-app-region: drag;
+    }
+    .title { font-size: 12px; }
+    .btn {
+      -webkit-app-region: no-drag;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(255,255,255,0.3); }
+    .list { flex: 1; overflow-y: auto; padding: 5px; }
+    .item {
+      display: flex;
+      align-items: center;
+      padding: 6px 8px;
+      margin-bottom: 4px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .item:hover { background: rgba(255,255,255,0.25); }
+    .item.completed .text { text-decoration: line-through; opacity: 0.6; }
+    .checkbox {
+      width: 14px; height: 14px;
+      border: 2px solid white;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    .item.completed .checkbox { background: white; }
+    .footer {
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">📌 待办</span>
+    <button class="btn" onclick="window.electronAPI.showMainWindow()">展开</button>
+  </div>
+  <div class="list" id="todoList"></div>
+  <div class="footer" id="stats">0 条待办</div>
+  <script src="compact.js"></script>
+</body>
+</html>
